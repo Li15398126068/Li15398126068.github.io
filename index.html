@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一个神秘的人 · ORBITAL</title>
+<meta name="description" content="个人主页 · 档案 / 文件舱">
+<meta name="theme-color" content="#04070c">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Rajdhani:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Ma+Shan+Zheng&display=swap">
+<link rel="stylesheet" href="assets/style-1.css">
+<link rel="stylesheet" href="assets/style-2.css">
+<link rel="stylesheet" href="assets/style-3.css">
+</head>
+<body>
+<script>try{var _t=localStorage.getItem('orbital_theme');if(_t)document.body.dataset.theme=_t;}catch(e){}</script>
+
+<!-- 背景 -->
+<div class="space">
+  <canvas id="galaxy" class="galaxy"></canvas>
+  <canvas id="starfield"></canvas>
+  <div class="nebula n1"></div>
+  <div class="nebula n2"></div>
+  <div class="nebula n3"></div>
+  <div class="beam"></div>
+  <div class="corner-glow"></div>
+  <div class="rings"></div>
+  <div class="scan"></div>
+  <div class="dust"></div>
+  <div class="lane"></div>
+  <div class="ribbons"></div>
+</div>
+<div class="grid-layer"></div>
+<div class="vignette"></div>
+<div class="grain"></div>
+<div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+
+<!-- ===== 顶栏 ===== -->
+<header class="topnav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark"><b>N</b></span>
+      <span class="brand-txt">ORBITAL<span>PERSONAL</span></span>
+    </a>
+    <nav class="nav-links">
+      <button class="style-btn" id="styleBtn" type="button" aria-haspopup="true"><i class="dot"></i>STYLE</button>
+      <a href="#profile">PROFILE</a>
+      <a class="nav-read" href="read.html">READ &#11041;</a>
+      <a class="vault-link" href="#vault">VAULT &#11041;</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 主页工具条：右上角固定悬浮，可拖动 / 收起，只留字号调节 + 重置 -->
+<div class="home-pref-bar" id="homePrefBar">
+  <button class="pref-btn" data-act="font-dec" type="button" title="减小字号">A−</button>
+  <span class="pref-val" id="homeFontSizeVal">16px</span>
+  <button class="pref-btn" data-act="font-inc" type="button" title="增大字号">A+</button>
+  <span class="pref-sep"></span>
+  <button class="pref-btn" data-act="pref-reset" type="button" title="重置为默认">重置</button>
+  <button class="pref-btn pref-toggle" data-act="pref-toggle" type="button" title="收起 / 展开">▾</button>
+  <span class="pref-drag" title="拖动移动">⣿</span>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-in">
+    <div class="hero-copy">
+      <div class="reveal">
+        <span class="hud-tag"><i></i> SIGNAL LOCKED &middot; 在线</span>
+      </div>
+      <!-- 占位：换成你的名字 -->
+      <h1 class="hero-name reveal d1">
+        <span class="cn">一个神秘的人</span>
+        <span class="en">Mysterious One &middot; Personal Archive</span>
+      </h1>
+      <p class="hero-desc reveal d2">
+        神秘人。<br>
+        这里是我的个人空间站 —— 存放个人档案，以及一个可以上传下载文件的私人文件舱。
+      </p>
+      <div class="type-line reveal d2">&gt; <span id="typed"></span><span class="caret"></span></div>
+      <div class="hero-actions reveal d3">
+        <a class="btn primary" href="#vault">进入文件舱 <span class="mono" style="font-size:10px">&#11041;</span></a>
+        <a class="btn read" href="read.html">进入阅读站 <span class="mono" style="font-size:10px">&#11041;</span></a>
+        <a class="btn" href="#profile">查看档案</a>
+      </div>
+      <div class="hero-stats reveal d3">
+        <div class="hstat"><b>02<em>SEC</em></b><span>站点区块</span></div>
+        <div class="hstat"><b>&#8734;<em>GB</em></b><span>存储上限</span></div>
+        <div class="hstat"><b>1/9<em>兆</em></b><span>在线访问</span></div>
+      </div>
+    </div>
+
+    <aside class="hud reveal d2">
+      <div class="scanline"></div>
+      <div class="hud-head">
+        <span class="mono">SYSTEM / OPERATOR</span>
+        <span class="dots"><i></i><i></i><i></i></span>
+      </div>
+      <div class="radar-wrap">
+        <div class="radar">
+          <div class="sweep"></div>
+          <div class="cross"></div><div class="cross2"></div>
+          <div class="blip"></div><div class="blip2"></div>
+          <div class="radar-cap">SCAN<br>IDLE</div>
+        </div>
+        <div class="kv">
+          <div class="row"><span>COORD</span><b>SEALED</b></div>
+          <div class="row"><span>ROLE</span><b>MYSTERIOUS</b></div>
+          <div class="row"><span>LOC</span><b>32.89N &middot; 115.60E</b></div>
+          <div class="row"><span>LINK</span><b class="ok">&#9679; ONLINE</b></div>
+        </div>
+      </div>
+      <div class="modules">
+        <div class="mrow"><div class="t"><span>UNKNOWN</span><em>82%</em></div><div class="mtrack"><div class="mfill" data-w="82%"></div></div></div>
+        <div class="mrow"><div class="t"><span>CLASSIFIED</span><em>68%</em></div><div class="mtrack"><div class="mfill" data-w="68%"></div></div></div>
+        <div class="mrow"><div class="t"><span>SEALED</span><em>74%</em></div><div class="mtrack"><div class="mfill" data-w="74%"></div></div></div>
+      </div>
+      <div class="hud-foot">
+        <span>HTML/CSS</span><span>PYTHON</span><span>PHOTO</span><span>WRITING</span>
+      </div>
+    </aside>
+  </div>
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="bar"></div>
+  </div>
+</section>
+
+<!-- ===== 档案 ===== -->
+<section class="sec" id="profile">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="no">01</span><span class="dash"></span><span class="en">Personal Profile</span></div>
+      <h2 class="sec-title">个人<i>档案</i></h2>
+      <p class="sec-note">一个简短的自我介绍</p>
+    </div>
+
+    <div class="profile">
+      <div class="panel profile-main reveal">
+        <div class="tick a"></div><div class="tick b"></div>
+        <div class="role mono">OPERATOR ID · 0001</div>
+        <h3>李苏洋</h3>
+        <div class="pname">你好，很高兴认识你</div>
+        <div class="tagline">
+          <span>学习</span><span>射手座</span><span>云间望月</span><span>心有山海</span><span>静待花期</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 文件舱 ===== -->
+<section class="sec" id="vault">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="no">02</span><span class="dash"></span><span class="en">Vault · File Storage</span></div>
+      <h2 class="sec-title">文件<i>舱</i></h2>
+      <p class="sec-note">在这里上传、下载文件。存储使用你的 GitHub 仓库，任何设备登录网址都能取用。</p>
+    </div>
+
+    <div class="vault-shell reveal">
+      <div class="vault">
+        <div class="vault-top">
+          <div class="vault-id">
+            <div class="vault-ico mono">⬡</div>
+            <div>
+              <h3>私人文件舱</h3>
+              <p class="mono">Encrypted Access · GitHub Storage</p>
+            </div>
+          </div>
+          <div class="vault-state locked" id="vaultState"><i>⬤</i> LOCKED</div>
+        </div>
+
+        <!-- 锁屏 -->
+        <div class="gate" id="gate">
+          <div class="gate-inner">
+            <div class="gate-txt">
+              <h4>需要访问密码</h4>
+              <p id="gateTip">输入密码后即可查看文件列表并进行下载。密码只在本机校验，用于防止被随手点开。</p>
+            </div>
+            <div>
+              <form class="gate-form" id="gateForm" autocomplete="off">
+                <input class="gate-input" id="gateInput" type="password" placeholder="ACCESS CODE" aria-label="访问密码" maxlength="32">
+                <button class="gate-btn" type="submit">UNLOCK</button>
+              </form>
+              <div class="gate-msg" id="gateMsg"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 文件区 -->
+        <div class="files-area" id="filesArea">
+          <div class="files-bar">
+            <div class="filters" id="filters">
+              <button class="filter on" data-f="all">全部</button>
+              <button class="filter" data-f="doc">文档</button>
+              <button class="filter" data-f="img">图片</button>
+              <button class="filter" data-f="zip">压缩包</button>
+              <button class="filter" data-f="other">其他</button>
+            </div>
+            <div class="vault-acts">
+              <div class="view-toggle" id="viewToggle">
+                <button class="view-btn on" data-v="list">☰ 列表</button>
+                <button class="view-btn" data-v="grid">▦ 图标</button>
+              </div>
+              <button class="mini-btn gold" id="uploadBtn">↑ 上传文件</button>
+              <button class="mini-btn" id="refreshBtn">⟳ 刷新</button>
+              <button class="mini-btn" id="lockBtn">⌧ 锁定</button>
+            </div>
+          </div>
+
+          <div class="demo-note" id="demoNote">DEMO MODE · 仓库尚未连接，下面是页面内置的示例文件，预览与下载都可正常使用。接入仓库后会自动替换为你的真实文件。</div>
+          <div class="file-list" id="fileList">
+            <div class="file-row head">
+              <div></div><div>文件名</div><div>大小</div><div>日期</div><div style="text-align:center">操作</div>
+            </div>
+            <div id="fileRows"></div>
+          </div>
+          <div class="file-grid" id="fileGrid"></div>
+
+          <div class="vault-foot">
+            <span id="vaultMeta">SOURCE · GITHUB / files</span>
+            <span>UPLOAD → GitHub 网页上传</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="readview" style="display:none">
+
+<canvas id="stars"></canvas>
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+
+<header class="topbar">
+  <div class="bar-inner">
+    <div class="brand"><span class="dot"></span><span>星空阅读站</span></div>
+    <div class="bar-right">
+      <a class="back-home" id="readBack" href="index.html">&#8592; 返回主页</a>
+      <nav class="nav">
+        <button id="navRead" class="active" data-go="read">阅读</button>
+        <button id="navDl" data-go="download">下载</button>
+      </nav>
+      <button class="icon-btn" id="themeBtn" title="切换深浅色">
+        <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="icon-btn" id="uploadBtn" title="导入 TXT 书籍" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      </button>
+      <input type="file" id="txtInput" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+<div id="toast" class="toast"></div>
+
+<script src="assets/app-1.js"></script>
+
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p>© <span id="year">2026</span> <b>李苏洋</b> · ORBITAL SYSTEM</p>
+    <p>BUILT WITH HTML / CSS / JS</p>
+    <a class="top" href="#top">RETURN ↑</a>
+  </div>
+</footer>
+</main>
+
+<!-- ===== 文件预览层 ===== -->
+<div class="preview" id="preview" aria-hidden="true">
+  <div class="pv-panel" role="dialog" aria-modal="true" aria-labelledby="pvName">
+    <div class="pv-head">
+      <div class="pv-title">
+        <span class="pv-type" id="pvType">FILE</span>
+        <div>
+          <h4 id="pvName">—</h4>
+          <p id="pvMeta" class="mono">—</p>
+        </div>
+      </div>
+      <div class="pv-acts">
+        <a class="mini-btn gold" id="pvDown" href="#" download>↓ 下载</a>
+        <button class="mini-btn" id="pvClose" type="button">✕ 关闭</button>
+      </div>
+    </div>
+    <div class="pv-body" id="pvBody"></div>
+    <div class="pv-foot">
+      <span id="pvPath">—</span>
+      <span class="mono" id="pvSrc">PREVIEW · GITHUB RAW</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 风格切换面板 ===== -->
+<div class="demo-hint" id="demoHint">星云演示 · 点击任意处退出</div>
+
+<div class="style-panel" id="stylePanel">
+  <div class="sp-head">
+    <div><b>界面风格</b><small>BACKGROUND THEME &middot; 实时切换</small></div>
+    <button class="sp-close" id="spClose" type="button" aria-label="关闭">&#10005;</button>
+  </div>
+  <div class="sp-list" id="spList"></div>
+  <div class="sp-foot">
+    <button class="demo-btn" id="demoBtn" type="button"><i></i>星云演示 · 3× 速度</button>
+    <span class="sp-tip">切换后自动记住，下次打开依然生效。</span>
+  </div>
+</div>
+
+<script>
+/* ==================================================
+   背景主题切换
+   ================================================== */
+(function(){
+  var THEMES = [
+    {id:'origin', name:'玄穹浩渺', en:'DEEP SPACE ORBITAL', dots:['#0b1a2a','#3fe0ff','#9b8cff','#e9c68d']},
+    {id:'a', name:'黑金纪元', en:'BLACK GOLD', dots:['#241a12','#e9c68d','#78acdf']},
+    {id:'b1', name:'银河尘埃', en:'GALACTIC DUST', dots:['#070c16','#56b2ff','#9678ff','#ffd6aa']},
+    {id:'c', name:'光学金属', en:'GLASS & METAL', dots:['#3d4959','#ffffff','#a9c6e8']},
+    {id:'d', name:'极光蓝图', en:'AURORA BLUEPRINT', dots:['#114260','#5cf2c8','#5ce1ff']}
+  ];
+  var btn = document.getElementById('styleBtn');
+  var panel = document.getElementById('stylePanel');
+  var list = document.getElementById('spList');
+  if(!btn || !panel || !list) return;
+
+  THEMES.forEach(function(t){
+    var el = document.createElement('button');
+    el.type = 'button'; el.className = 'th-item'; el.setAttribute('data-id', t.id);
+    var dots = t.dots.map(function(c){ return '<i style="background:'+c+'"></i>'; }).join('');
+    el.innerHTML = '<span class="th-dots">'+dots+'</span><span class="th-txt"><b>'+t.name+'</b><span>'+t.en+'</span></span>';
+    el.addEventListener('click', function(){ applyTheme(t.id); openPanel(false); });
+    list.appendChild(el);
+  });
+
+  function applyTheme(id){
+    if(id === 'origin'){ delete document.body.dataset.theme; }
+    else { document.body.dataset.theme = id; }
+    try{ localStorage.setItem('orbital_theme', id); }catch(e){}
+    Array.prototype.forEach.call(list.children, function(c){
+      c.classList.toggle('on', c.getAttribute('data-id') === id);
+    });
+    /* 让银河立刻按新主题重绘 */
+    setTimeout(function(){ if(window.__galRefresh) window.__galRefresh(); }, 60);
+  }
+  function openPanel(open){
+    panel.classList.toggle('on', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function(e){ e.stopPropagation(); openPanel(!panel.classList.contains('on')); });
+
+  /* 星云演示 */
+  var demoBtn = document.getElementById('demoBtn'), demoHint = document.getElementById('demoHint');
+  var demoOn = false;
+  function setDemo(on){
+    demoOn = on;
+    document.body.classList.toggle('nebula-demo', on);
+    if(window.__orbitalSpeed) window.__orbitalSpeed(on ? 3.2 : 1);
+    if(on){
+      var cur = document.querySelector('#spList .th-item.on');
+      var name = cur ? cur.querySelector('.th-txt b').textContent : '星云';
+      demoHint.textContent = name + ' · 星云演示 · 点击任意处退出';
+    }
+    openPanel(false);
+  }
+  if(demoBtn){
+    demoBtn.addEventListener('click', function(e){ e.stopPropagation(); setDemo(!demoOn); });
+  }
+  document.addEventListener('click', function(e){
+    if(!demoOn) return;
+    if(panel.contains(e.target) || btn.contains(e.target)) return;
+    setDemo(false);
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && demoOn) setDemo(false); });
+  document.getElementById('spClose').addEventListener('click', function(){ openPanel(false); });
+  document.addEventListener('click', function(e){ if(panel.classList.contains('on') && !panel.contains(e.target)) openPanel(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') openPanel(false); });
+
+  var saved = 'origin';
+  try{ saved = localStorage.getItem('orbital_theme') || 'origin'; }catch(e){}
+  var MIGRATE = {b:'b1', b2:'d', b3:'b1', ad:'a'};
+  if(MIGRATE[saved]) saved = MIGRATE[saved];
+  applyTheme(saved);
+})();
+</script>
+
+<script src="assets/app-2.js"></script>
+
+<script>
+/* 页脚年份自勅更新 */
+(function(){
+  var y = document.getElementById('year');
+  if(y) y.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

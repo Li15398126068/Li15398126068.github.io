@@ -1,0 +1,52 @@
+name: vault-index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'files/**'
+      - '!files/index.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate files/index.json
+        run: |
+          node - <<'JS'
+          const fs = require('fs'), path = require('path'), cp = require('child_process');
+          const root = 'files';
+          const items = fs.readdirSync(root)
+            .filter(n => n !== 'index.json')
+            .map(n => path.join(root, n))
+            .filter(p => fs.statSync(p).isFile())
+            .map(p => {
+              const name = path.basename(p);
+              let d = '';
+              try { d = cp.execSync(`git log -1 --format=%cs -- "${p}"`).toString().trim(); } catch (e) {}
+              return { name, size: fs.statSync(p).size, path: 'files/' + name, date: d };
+            })
+            .sort((a, b) => a.name.localeCompare(b.name));
+          fs.writeFileSync(path.join(root, 'index.json'), JSON.stringify({ files: items }, null, 1) + '\n');
+          console.log('indexed', items.length, 'file(s)');
+          JS
+
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add files/index.json
+          if git diff --cached --quiet; then
+            echo "index.json unchanged"
+          else
+            git commit -m "chore: refresh vault index"
+            git push
+          fi
